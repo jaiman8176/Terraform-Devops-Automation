@@ -47,6 +47,8 @@ resource "aws_instance" "my_instance" {
   -o /usr/local/lib/docker/cli-plugins/docker-compose
     sudo chmod +x /usr/local/lib/docker/cli-plugins/docker-compose
     docker network create monitoring
+    sudo dnf install git -y
+    git clone https://github.com/jaiman8176/monitering-setup.git
   EOF
 
   depends_on = [aws_internet_gateway.my_igw, aws_route_table_association.public_subnet_association]
