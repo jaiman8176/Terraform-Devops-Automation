@@ -71,11 +71,13 @@ jobs:
           EC2_HOST: ${{ vars.EC2_HOST }}
           EC2_USER: ${{ vars.EC2_USER }}
           DOCKER_USER: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKER_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
           IMAGE_TAG: ${{ github.sha }}
         run: |
           ssh -i ~/.ssh/deploy_key \
             "$EC2_USER@$EC2_HOST" \
-            "docker pull $DOCKER_USER/devops-project2:$IMAGE_TAG &&
+            "echo '$DOCKER_TOKEN' | docker login -u '$DOCKER_USER' --password-stdin &&
+             docker pull $DOCKER_USER/devops-project2:$IMAGE_TAG &&
              (docker stop devops-app || true) &&
              (docker rm devops-app || true) &&
              docker run -d --restart unless-stopped \
