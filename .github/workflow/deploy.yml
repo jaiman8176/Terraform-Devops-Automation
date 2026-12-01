@@ -67,9 +67,10 @@ jobs:
              (docker stop devops-app || true) &&
              (docker rm devops-app || true) &&
              docker run -d --restart unless-stopped \
-               --name devops-app \
-               -p 80:80 \
-               $DOCKER_USER/devops-project2:$IMAGE_TAG"
+            --network monitoring \
+            --name devops-app \
+            -p 80:80 \
+            $DOCKER_USER/devops-project2:$IMAGE_TAG
 
       # 7. Clean up private key
       - name: Clean up SSH key

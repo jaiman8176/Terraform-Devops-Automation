@@ -32,13 +32,20 @@ resource "aws_instance" "my_instance" {
   key_name                    = "ssh-keys"
   associate_public_ip_address = true
   vpc_security_group_ids      = [aws_security_group.web.id]
-
+  root_block_device {
+      volume_size = 10
+      volume_type = "gp3"
+    }
   user_data = <<-EOF
   #!/bin/bash
     dnf install -y docker
     systemctl enable --now docker
     usermod -aG docker ec2-user
-    sudo docker run -d -p 80:80 nginx:latest
+    sudo dnf install vim -y
+    sudo mkdir -p /usr/local/lib/docker/cli-plugins
+    sudo curl -SL https://github.com/docker/compose/releases/latest/download/docker-compose-linux-x86_64 \
+  -o /usr/local/lib/docker/cli-plugins/docker-compose
+    sudo chmod +x /usr/local/lib/docker/cli-plugins/docker-compose
   EOF
 
   depends_on = [aws_internet_gateway.my_igw, aws_route_table_association.public_subnet_association]
