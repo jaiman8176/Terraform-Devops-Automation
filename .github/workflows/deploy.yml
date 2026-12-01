@@ -39,19 +39,31 @@ jobs:
           tags: ${{ secrets.DOCKERHUB_USERNAME }}/devops-project2:${{ github.sha }}
 
       # 5. Configure SSH
-      - name: Configure SSH
+      # - name: Configure SSH
+      #   env:
+      #     SSH_PRIVATE_KEY: ${{ secrets.EC2_SSH_PRIVATE_KEY }}
+      #     EC2_HOST: ${{ vars.EC2_HOST }}
+      #   run: |
+      #     mkdir -p ~/.ssh
+      #     chmod 700 ~/.ssh
+
+      #     printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+      #     chmod 600 ~/.ssh/deploy_key
+
+      #     printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+      #     chmod 600 ~/.ssh/known_hosts
+            - name: Configure SSH
         env:
           SSH_PRIVATE_KEY: ${{ secrets.EC2_SSH_PRIVATE_KEY }}
-          EC2_HOST: ${{ vars.EC2_HOST }}
         run: |
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
-
           printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-
-          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          echo "13.233.16.106 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN3zZr/WelixZ7yYeN8B5DOEoeUclALSHR1cpsmMZTul" > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/known_hosts
+          echo "--- known_hosts ---"
+          cat ~/.ssh/known_hosts
 
       # 6. Deploy image to EC2
       - name: Deploy to EC2
