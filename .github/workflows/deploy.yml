@@ -60,7 +60,7 @@ jobs:
           chmod 700 ~/.ssh
           printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          echo "13.233.16.106 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN3zZr/WelixZ7yYeN8B5DOEoeUclALSHR1cpsmMZTul" > ~/.ssh/known_hosts
+          echo "65.2.30.217 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG9FUrdvIb2RXsu/y09kXQ4wtvREmTrUDl4fgvWRpBMD"
           chmod 600 ~/.ssh/known_hosts
           echo "--- known_hosts ---"
           cat ~/.ssh/known_hosts
