@@ -46,6 +46,7 @@ resource "aws_instance" "my_instance" {
     sudo curl -SL https://github.com/docker/compose/releases/latest/download/docker-compose-linux-x86_64 \
   -o /usr/local/lib/docker/cli-plugins/docker-compose
     sudo chmod +x /usr/local/lib/docker/cli-plugins/docker-compose
+    docker network create monitoring
   EOF
 
   depends_on = [aws_internet_gateway.my_igw, aws_route_table_association.public_subnet_association]
