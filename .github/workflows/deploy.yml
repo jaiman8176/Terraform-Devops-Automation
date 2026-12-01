@@ -38,12 +38,12 @@ jobs:
           push: true
           tags: ${{ secrets.DOCKERHUB_USERNAME }}/devops-project2:${{ github.sha }}
 
-      - name: Add EC2 to known_hosts
-        run: |
-          mkdir -p ~/.ssh
-          ssh-keyscan -H $EC2_HOST >> ~/.ssh/known_hosts
-        env:
-          EC2_HOST: ${{ secrets.EC2_HOST }}  
+      # - name: Add EC2 to known_hosts
+      #   run: |
+      #     mkdir -p ~/.ssh
+          
+      #   env:
+      #     EC2_HOST: ${{ secrets.EC2_HOST }}  
 
       # 5. Configure SSH
       - name: Configure SSH
